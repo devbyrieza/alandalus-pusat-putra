@@ -262,7 +262,7 @@ export async function PATCH(request: NextRequest) {
           (p: any) => p.keringanan_reason?.includes("Diskon Pameran") || Number(p.jumlah) === 30000000
         );
         const duLunas = totalDUPaid >= expectedDU || (hasDiskonPameran && totalDUPaid >= 30000000);
-        const sppLunas = totalSPPPaid >= 1000000;
+        const sppLunas = totalSPPPaid >= 3000000;
 
         if (duLunas) {
           newPendaftarStatus = "enrolled_full";

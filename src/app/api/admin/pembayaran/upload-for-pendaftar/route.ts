@@ -282,7 +282,7 @@ export async function POST(request: NextRequest) {
           updated_at: new Date() } as any });
     } else {
       // Cek keringanan dari data_lengkap
-      let expectedTagihanDaftarUlang = 10900000;
+      let expectedTagihanDaftarUlang = 35000000;
       let dataLengkap = pendaftar.data_lengkap as any || {};
       if (typeof dataLengkap === "string") {
         try { dataLengkap = JSON.parse(dataLengkap); } catch(e) {}
@@ -343,7 +343,7 @@ export async function POST(request: NextRequest) {
         } });
       const totalPaid = allVerified.reduce((acc, p) => acc + Number(p.jumlah), 0) + jumlah;
       
-      let expectedTagihanDaftarUlang = 10900000;
+      let expectedTagihanDaftarUlang = 35000000;
       let dataLengkap = pendaftar.data_lengkap as any || {};
       if (typeof dataLengkap === "string") {
         try { dataLengkap = JSON.parse(dataLengkap); } catch(e) {}

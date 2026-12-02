@@ -121,7 +121,7 @@ export async function GET(request: Request) {
           0
         );
 
-        let expectedDU = 10900000;
+        let expectedDU = 35000000;
         try {
           const dl = (p.data_lengkap as any) || {};
           const keringananJson = dl.keringanan_daftar_ulang || {};
@@ -137,7 +137,7 @@ export async function GET(request: Request) {
           status === "enrolled_full" ||
           hasLunas ||
           totalDUPaid >= expectedDU ||
-          totalDUPaid >= 10000000
+          totalDUPaid >= 35000000
         ) {
           status = "enrolled_full";
         } else if (totalDUPaid > 0) {

@@ -91,19 +91,18 @@ export default function CBTRoomPage() {
 
   // Dynamic Candidate Profile
   const [candidateInfo, setCandidateInfo] = useState({
-    name: "Naufal Benyamin",
-    noDaftar: "SPA2700018",
+    name: "",
+    noDaftar: "",
   });
 
   useEffect(() => {
-    fetch("/api/pendaftar/biodata")
+    fetch("/api/pendaftar/status")
       .then((res) => res.json())
-      .then((res) => {
-        const p = res?.data || res;
-        if (p?.namaLengkap || p?.nama) {
+      .then((p) => {
+        if (p?.nama_lengkap || p?.nama) {
           setCandidateInfo({
-            name: p.namaLengkap || p.nama,
-            noDaftar: p.nomorPendaftaran || p.nomorRegistrasi || "SPA2700018",
+            name: p.nama_lengkap || p.nama,
+            noDaftar: p.nomor_pendaftaran || p.nomor_registrasi || "-",
           });
         }
       })
@@ -304,11 +303,11 @@ export default function CBTRoomPage() {
           <div className="bg-gradient-to-br from-slate-50 to-emerald-50/40 rounded-2xl p-6 border border-slate-200 mt-6 text-left space-y-3">
             <div className="flex justify-between items-center text-xs">
               <span className="text-slate-500 font-medium">Nama Peserta:</span>
-              <strong className="text-slate-900 font-bold">{candidateInfo.name}</strong>
+              <strong className="text-slate-900 font-bold">{candidateInfo.name || "-"}</strong>
             </div>
             <div className="flex justify-between items-center text-xs">
               <span className="text-slate-500 font-medium">No. Pendaftaran:</span>
-              <strong className="text-slate-900 font-mono font-bold">{candidateInfo.noDaftar}</strong>
+              <strong className="text-slate-900 font-mono font-bold">{candidateInfo.noDaftar || "-"}</strong>
             </div>
             <div className="flex justify-between items-center text-xs">
               <span className="text-slate-500 font-medium">Materi Seleksi:</span>
@@ -357,7 +356,7 @@ export default function CBTRoomPage() {
               </span>
             </div>
             <p className="text-[11px] text-slate-500 font-medium">
-              Peserta: <strong>{candidateInfo.name}</strong> ({candidateInfo.noDaftar}) • {BRANDING?.schoolName || "Pesantren Al-Basyir"}
+              Peserta: <strong>{candidateInfo.name || "-"}</strong> ({candidateInfo.noDaftar || "-"}) • {BRANDING?.schoolName || "Pesantren Al-Basyir"}
             </p>
           </div>
         </div>

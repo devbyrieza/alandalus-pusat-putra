@@ -238,7 +238,7 @@ export async function recalculateNilaiUjian(pendaftarId: string, overrideStatus?
     const someGraded = ak != null || quran != null || kp != null || ks != null || ws != null || wo != null;
     if (someGraded) {
       const pendaftar = await prisma.pendaftar.findUnique({ where: { id: pendaftarId } });
-      if (pendaftar && ["docs_verified", "scheduled", "selection", "tested"].includes(pendaftar.status_pendaftaran)) {
+      if (pendaftar && ["data_completed", "docs_uploaded", "docs_incomplete", "docs_rejected", "rejected", "docs_verified", "scheduled", "selection", "tested"].includes(pendaftar.status_pendaftaran)) {
         await prisma.pendaftar.update({
           where: { id: pendaftarId },
           data: { status_pendaftaran: "testing" }

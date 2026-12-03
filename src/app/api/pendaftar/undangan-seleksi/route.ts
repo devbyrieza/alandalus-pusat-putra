@@ -154,8 +154,13 @@ export async function GET(request: Request) {
       );
     }
 
-    // --- ACCESS GUARD: Only allow if docs are verified by admin ---
+    // --- ACCESS GUARD: Terbuka setelah data lengkap; dokumen tidak lagi menjadi penghalang ---
     const ALLOWED_STATUSES = [
+      "data_completed",
+      "docs_uploaded",
+      "docs_incomplete",
+      "docs_rejected",
+      "rejected",
       "docs_verified",
       "selection",
       "testing",

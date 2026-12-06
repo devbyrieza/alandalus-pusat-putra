@@ -1,6 +1,7 @@
 ﻿import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
+import { syncPendaftarStatus } from "@/lib/status-sync";
 
 // Daftar semua jenis dokumen sesuai persyaratan PPDB Al-Andalus Putra
 const JENIS_DOKUMEN = [
@@ -66,6 +67,8 @@ export async function GET(request: NextRequest) {
         { status: 403 },
       );
     }
+
+    await syncPendaftarStatus(session.id);
 
     // 2. Ambil semua dokumen pendaftar
     const dokumenList = await prisma.dokumen.findMany({

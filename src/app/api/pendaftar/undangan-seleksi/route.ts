@@ -15,6 +15,7 @@ import {
   enqueueWhatsapp,
   buildMessageJadwalBelum,
   buildMessageJadwalLangsungTersedia } from "@/lib/whatsapp-queue";
+import { syncPendaftarStatus } from "@/lib/status-sync";
 
 function getExamCategory(title: string): string {
   const t = title.toLowerCase();
@@ -125,6 +126,8 @@ export async function GET(request: Request) {
   }
 
   try {
+    await syncPendaftarStatus(pendaftarId);
+
     // 1. Fetch pendaftar with notification flags and status
     const pendaftar = await prisma.pendaftar.findUnique({
       where: { id: pendaftarId },

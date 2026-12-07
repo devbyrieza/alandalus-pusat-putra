@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getServerSession } from "@/lib/session";
 import { logAdminAction } from "@/lib/audit";
+import { syncPendaftarStatus } from "@/lib/status-sync";
 import { invalidateAdminPendaftarCache } from "@/lib/redis";
 import { recalculateNilaiUjian } from "@/lib/scoring";
 
@@ -40,6 +41,8 @@ export async function GET(
     if (!allowedRoles.includes(session.role)) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
+
+    await syncPendaftarStatus(params.id);
 
     console.log("Fetching pendaftar with ID:", params.id);
 

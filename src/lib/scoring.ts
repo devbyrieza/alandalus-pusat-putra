@@ -119,12 +119,23 @@ export async function recalculateNilaiUjian(pendaftarId: string, overrideStatus?
   
   if (ws != null && ws <= 10 && ws > 0) ws = normalizeSantriScore(ws);
 
-  let wo = null;
-  const calculatedWo = master.detail_cawalsan && !isEffectivelyEmpty(master.detail_cawalsan) ? calculateOrangTuaScore(master.detail_cawalsan) : 0;
-  const manualWo = master.nilai_wawancara_ortu != null ? Number(master.nilai_wawancara_ortu) : null;
-  
-  // Prefer calculated if it's > 0, otherwise fallback to manual
-  wo = (calculatedWo > 0) ? calculatedWo : (manualWo ?? (calculatedWo || null));
+  const calculatedWo =
+    master.detail_cawalsan && !isEffectivelyEmpty(master.detail_cawalsan)
+      ? calculateOrangTuaScore(master.detail_cawalsan)
+      : 0;
+  const manualWo =
+    master.nilai_wawancara_ortu != null
+      ? Number(master.nilai_wawancara_ortu)
+      : null;
+
+  // Skor Ortu hanya valid jika hasil wawancara > 1 atau input manual > 1.
+  // Nilai 0/1 adalah placeholder "belum ada", bukan nilai selesai.
+  const wo =
+    calculatedWo > 0
+      ? calculatedWo
+      : manualWo != null && manualWo > 1
+        ? manualWo
+        : null;
 
   // Rata-rata Wawancara (Santri + Orang Tua)
   const wawancaraTotal = (ws != null && wo != null) ? (ws + wo) / 2 : (ws ?? wo ?? null);

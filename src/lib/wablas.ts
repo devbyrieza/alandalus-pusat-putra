@@ -1,4 +1,4 @@
-﻿import { BRANDING } from "@/config/branding";
+import { BRANDING } from "@/config/branding";
 /**
  * Wablas WhatsApp API Service
  *
@@ -314,12 +314,8 @@ Berikut jadwal seleksi masuk Anda:
 🕐 *Waktu:* {{waktu}}
 📍 *Tempat:* {{tempat}}
 
-📝 *Persiapan:*
-• Kartu peserta (download di dashboard)
-• Alat tulis
-
 ⚠️ *Penting:*
-• Hadir 30 menit sebelum tes
+• Hadir tepat waktu
 • Berpakaian sopan dan rapi
 • Berdoa dan persiapkan diri
 

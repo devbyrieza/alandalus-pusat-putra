@@ -155,36 +155,6 @@ export function calculateKesiapanScore(
   return Math.round((total / maxPossible) * 100);
 }
 
-export function calculateFinalScore(
-  akademik: number,
-  quran: number,
-  wawancara: number,
-  kepribadian: number,
-  kesiapan: number,
-): number {
-  // Weighting: Akademik 30%, Quran 30%, Wawancara 20%, Kepribadian 10%, Kesiapan 10%
-  return (
-    akademik * 0.3 +
-    quran * 0.3 +
-    wawancara * 0.2 +
-    kepribadian * 0.1 +
-    kesiapan * 0.1
-  );
-}
-
-export function determineStatus(
-  finalScore: number,
-  quranScore: number,
-): "LULUS" | "CADANGAN" | "DITOLAK" {
-  // Hard Gate Al-Qur'an: Minimal 70 untuk peluang kelulusan
-  if (quranScore < 70) return "DITOLAK";
-  if (quranScore < 75) return "CADANGAN"; // Lulus bersyarat (skor 70-74)
-
-  if (finalScore >= 70) return "LULUS";
-  if (finalScore >= 55) return "CADANGAN";
-  return "DITOLAK";
-}
-
 export function gradeToScore(grade: string): number {
   switch (grade?.toUpperCase()) {
     case "A":
